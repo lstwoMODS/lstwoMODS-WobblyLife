@@ -1,9 +1,10 @@
 ﻿using HawkNetworking;
+using System;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 namespace CustomItems
 {
+    [Obsolete("Use NewCustomItem ScriptableObject instead!")]
     public class CustomItem : HawkNetworkBehaviour
     {
         [Header("Basic Information")]
