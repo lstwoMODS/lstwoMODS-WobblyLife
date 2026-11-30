@@ -1,11 +1,9 @@
-﻿using HawkNetworking;
-using System;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace CustomItems
 {
-    [Obsolete("Use NewCustomItem ScriptableObject instead!")]
-    public class CustomItem : HawkNetworkBehaviour
+    [CreateAssetMenu(fileName ="NewCustomItem", menuName ="lstwoMods/Create New Custom Item")]
+    public class CustomItem : ScriptableObject
     {
         [Header("Basic Information")]
         public string itemName;
@@ -21,5 +19,8 @@ namespace CustomItems
         [InspectorName("Custom spawn position")]
         [Tooltip("The name displayed on the custom items page")]
         public Vector3 customSpawnPos = Vector3.zero;
+
+        [Header("Prefab (MUST HAVE HAWKNETWORKBEHAVIOUR COMPONENT ON ROOT")]
+        public GameObject prefab;
     }
 }

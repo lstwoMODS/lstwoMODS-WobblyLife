@@ -210,9 +210,10 @@ public static class PropSpawnManager
     public static void SpawnCustomItem(SpawnCustomItemMessage msg)
     {
         if (msg == null) return;
-        if (!PropAddressResolver.TryDescribeCustomItem(msg.PackIndex, msg.ItemIndex, out var packName, out var itemName))
+        if (!PropAddressResolver.TryDescribeCustomItem(msg.PackName, msg.ItemName))
             return;
-
+        string packName = msg.PackName;
+        string itemName = msg.ItemName;
         var item = PropAddressResolver.ResolveCustomItem(packName, itemName);
         if (item == null) return;
 
@@ -293,7 +294,7 @@ public static class PropSpawnManager
         if (item == null) { onDone?.Invoke(null); return; }
 
         NetworkPrefab.SpawnNetworkPrefab(
-            item.gameObject,
+            item.prefab,
             behaviour => onDone?.Invoke(behaviour == null ? null : behaviour.gameObject),
             position:        pos,
             rotation:        rot,

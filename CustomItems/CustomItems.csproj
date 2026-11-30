@@ -680,9 +680,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="CustomItem.cs" />
     <Compile Include="CustomNetworkBehaviour.cs" />
-    <Compile Include="NewCustomItem.cs" />
+    <Compile Include="CustomItem.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

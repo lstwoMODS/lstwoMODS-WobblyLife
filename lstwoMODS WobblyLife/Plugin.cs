@@ -50,7 +50,7 @@ public class Plugin : BaseUnityPlugin
     public static ModsWindow ExtraModsWindow { get; private set; }
     public static PropSpawnerWindow PropSpawnerWindow { get; private set; }
 
-    public static List<CustomItemPack> CustomItemPacks { get; private set; } = new();
+    public static Dictionary<string, CustomItemPack> CustomItemPacks { get; private set; } = new();
 
     internal static readonly Ref<bool> ScanWindowVisible  = new();
     internal static readonly Ref<float> ScanProgressValue  = new();
@@ -255,7 +255,8 @@ public class Plugin : BaseUnityPlugin
         {
             try
             {
-                CustomItemPacks.Add(new(itemDirectory));
+                var customItemPack = new CustomItemPack(itemDirectory);
+                CustomItemPacks.Add(customItemPack.packName, customItemPack);
             }
             catch (Exception ex)
             {
@@ -268,11 +269,11 @@ public class Plugin : BaseUnityPlugin
     {
         if (UIManager.IpcChannel == null) return;
 
-        var packs = CustomItemPacks.Select(p => new CustomItemPackData
+        var packs = CustomItemPacks.Values.Select(p => new CustomItemPackData
         {
             PackName   = p.packName,
             PackAuthor = p.packAuthor,
-            Items      = p.items.Select(i => new CustomItemData
+            Items      = p.items.Values.Select(i => new CustomItemData
             {
                 Name        = i.itemName,
                 Description = i.itemDescription

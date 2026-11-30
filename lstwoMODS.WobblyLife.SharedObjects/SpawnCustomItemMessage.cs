@@ -7,8 +7,8 @@ namespace lstwoMODS.WobblyLife.SharedObjects
     {
         public const string MessageType = "WobblyLife.SpawnCustomItem";
 
-        public int PackIndex { get; set; }
-        public int ItemIndex { get; set; }
+        public string PackName { get; set; }
+        public string ItemName { get; set; }
 
         public IpcMessage Serialize() => new IpcMessage
         {
