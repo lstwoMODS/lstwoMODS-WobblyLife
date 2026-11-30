@@ -2,7 +2,7 @@
 
 namespace CustomItems
 {
-    [CreateAssetMenu(fileName ="NewCustomItem", menuName ="lstwoMods/Create New Custom Item")]
+    [CreateAssetMenu(fileName ="New Custom Item", menuName ="lstwoMods/Create New Custom Item")]
     public class CustomItem : ScriptableObject
     {
         [Header("Basic Information")]

@@ -23,6 +23,8 @@ using lstwoMODS_WobblyLife.PropSpawner;
 using lstwoMODS_WobblyLife.UI.TabMenus;
 using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;
+using CustomItems;
+using MonoMod.Utils;
 
 namespace lstwoMODS_WobblyLife;
 
@@ -51,7 +53,7 @@ public class Plugin : BaseUnityPlugin
     public static PropSpawnerWindow PropSpawnerWindow { get; private set; }
 
     public static Dictionary<string, CustomItemPack> CustomItemPacks { get; private set; } = new();
-
+    public static Dictionary<string, CustomItem> CustomItems { get; private set; } = new();
     internal static readonly Ref<bool> ScanWindowVisible  = new();
     internal static readonly Ref<float> ScanProgressValue  = new();
     internal static readonly Ref<string> ScanProgressText   = new("");
@@ -257,6 +259,7 @@ public class Plugin : BaseUnityPlugin
             {
                 var customItemPack = new CustomItemPack(itemDirectory);
                 CustomItemPacks.Add(customItemPack.packName, customItemPack);
+                CustomItems.AddRange(customItemPack.items);
             }
             catch (Exception ex)
             {

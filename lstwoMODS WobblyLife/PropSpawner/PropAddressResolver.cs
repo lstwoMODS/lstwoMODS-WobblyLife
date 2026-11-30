@@ -86,6 +86,7 @@ public static class PropAddressResolver
     }
 
     /// <summary>Resolves a custom item by pack and item name. Null when the pack isn't installed.</summary>
+    [Obsolete("Handled in try describe")]
     public static CustomItem ResolveCustomItem(string packName, string itemName)
     {
         if (string.IsNullOrEmpty(packName) || string.IsNullOrEmpty(itemName)) return null;
@@ -106,8 +107,8 @@ public static class PropAddressResolver
     }
 
     /// <summary>Looks up the pack/item names for a live custom-item selection, for persistence.</summary>
-    public static bool TryDescribeCustomItem(string packName, string itemName)
+    public static bool TryDescribeCustomItem(string customItemId, out CustomItem item)
     {
-        return Plugin.CustomItemPacks.ContainsKey(packName) && Plugin.CustomItemPacks[packName].items.ContainsKey(itemName);
+        return Plugin.CustomItems.TryGetValue(customItemId, out item) && item != null && item.prefab != null;
     }
 }

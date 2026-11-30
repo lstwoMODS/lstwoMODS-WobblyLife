@@ -10,6 +10,7 @@ namespace lstwoMODS_WobblyLife.CustomItems;
 
 public class CustomItemPack
 {
+    public string id { get; set; }
     public string path;
     public string packName;
     public string packAuthor;
@@ -27,6 +28,7 @@ public class CustomItemPack
 
         packName = data.name;
         packAuthor = data.author;
+        id = packAuthor + "." + packName;
 
         if (data.assemblyPath != null && data.assemblyPath != "")
         {
@@ -52,7 +54,7 @@ public class CustomItemPack
 
             foreach (var item in bundle.LoadAllAssets<CustomItem>())
             {
-                items.Add(item.itemName, item);
+                items.Add(CreateId(item), item);
             }
         }
 
@@ -66,7 +68,7 @@ public class CustomItemPack
 
                 foreach (var item in bundle.LoadAllAssets<CustomItem>())
                 {
-                    items.Add(item.itemName, item);
+                    items.Add(CreateId(item), item);
                 }
             }
         }
@@ -77,7 +79,10 @@ public class CustomItemPack
             HawkNetworkManager.DefaultInstance.RegisterPrefab(item.Value.prefab.GetComponent<HawkNetworkBehaviour>());
         }
     }
-
+    public string CreateId(CustomItem item)
+    {
+        return id + "." + item.itemName;
+    }
     public class JsonData
     {
         public string name;
