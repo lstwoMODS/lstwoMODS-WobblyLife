@@ -1008,7 +1008,7 @@ public class PropSpawnerRenderer : UIRenderer
 
         Spacing();
         if (Button("Spawn##wl-ci-spawn", new Vector2(-1, 0)))
-            SendSpawnCustomItem(pi, ii);
+            if(item.Id != null) SendSpawnCustomItem(item.Id);
     }
 
 

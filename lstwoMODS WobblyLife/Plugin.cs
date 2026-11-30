@@ -274,16 +274,17 @@ public class Plugin : BaseUnityPlugin
 
         var packs = CustomItemPacks.Values.Select(p => new CustomItemPackData
         {
-            PackName   = p.packName,
+            PackName = p.packName,
             PackAuthor = p.packAuthor,
-            Items      = p.items.Values.Select(i => new CustomItemData
+            Items = p.items.Values.Select(i => new CustomItemData
             {
-                Name        = i.itemName,
+                Id = p.id + "." + i.itemName,
+                Name = i.itemName,
                 Description = i.itemDescription
             }).ToList()
         }).ToList();
 
-        UIManager.IpcChannel.SendMessage(new CustomItemsReadyMessage { Packs = packs }.Serialize());
+        UIManager.IpcChannel.SendMessage(new CustomItemsReadyMessage { Packs = packs.ToList() }.Serialize());
     }
 
     public static void InitChildClasses<T>()
