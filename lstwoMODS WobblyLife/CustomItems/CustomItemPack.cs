@@ -10,10 +10,11 @@ namespace lstwoMODS_WobblyLife.CustomItems;
 
 public class CustomItemPack
 {
+    public string id { get; set; }
     public string path;
     public string packName;
     public string packAuthor;
-    public List<CustomItem> items = new();
+    public Dictionary<string, CustomItem> items = new();
     public List<AssetBundle> assetBundles = new();
     public List<Assembly> assemblies = new();
 
@@ -27,6 +28,7 @@ public class CustomItemPack
 
         packName = data.name;
         packAuthor = data.author;
+        id = packAuthor + "." + packName;
 
         if (data.assemblyPath != null && data.assemblyPath != "")
         {
@@ -50,12 +52,9 @@ public class CustomItemPack
             var bundle = AssetBundle.LoadFromFile(assetPath);
             assetBundles.Add(bundle);
 
-            foreach (var obj in bundle.LoadAllAssets<GameObject>())
+            foreach (var item in bundle.LoadAllAssets<CustomItem>())
             {
-                if(obj.TryGetComponent<CustomItem>(out var item))
-                {
-                    items.Add(item);
-                }
+                items.Add(CreateId(item), item);
             }
         }
 
@@ -67,12 +66,9 @@ public class CustomItemPack
                 var bundle = AssetBundle.LoadFromFile(fullPath);
                 assetBundles.Add(bundle);
 
-                foreach (var obj in bundle.LoadAllAssets<GameObject>())
+                foreach (var item in bundle.LoadAllAssets<CustomItem>())
                 {
-                    if (obj.TryGetComponent<CustomItem>(out var item))
-                    {
-                        items.Add(item);
-                    }
+                    items.Add(CreateId(item), item);
                 }
             }
         }
@@ -80,10 +76,13 @@ public class CustomItemPack
 
         foreach (var item in items)
         {
-            HawkNetworkManager.DefaultInstance.RegisterPrefab(item);
+            HawkNetworkManager.DefaultInstance.RegisterPrefab(item.Value.prefab.GetComponent<HawkNetworkBehaviour>());
         }
     }
-
+    public string CreateId(CustomItem item)
+    {
+        return id + "." + item.itemName;
+    }
     public class JsonData
     {
         public string name;

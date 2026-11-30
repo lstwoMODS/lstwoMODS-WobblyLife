@@ -210,11 +210,9 @@ public static class PropSpawnManager
     public static void SpawnCustomItem(SpawnCustomItemMessage msg)
     {
         if (msg == null) return;
-        if (!PropAddressResolver.TryDescribeCustomItem(msg.PackIndex, msg.ItemIndex, out var packName, out var itemName))
-            return;
 
-        var item = PropAddressResolver.ResolveCustomItem(packName, itemName);
-        if (item == null) return;
+        if (!PropAddressResolver.TryDescribeCustomItem(msg.CustomItemId, out var item))
+            return;
 
         if (!TryGetSpawnPose(out var pos, out _)) return;
         if (item.spawnAtPos) pos = item.customSpawnPos;
@@ -222,8 +220,7 @@ public static class PropSpawnManager
         var identity = new PropIdentity
         {
             Kind      = PropSourceKind.CustomItem,
-            PackName  = packName,
-            ItemName  = itemName,
+            CustomItemId = msg.CustomItemId,
             Networked = true,
         };
 
@@ -289,11 +286,13 @@ public static class PropSpawnManager
     /// <inheritdoc cref="SpawnNetworked"/>
     internal static void SpawnCustomItemAt(PropIdentity identity, Vector3 pos, Quaternion rot, Action<GameObject> onDone)
     {
-        var item = PropAddressResolver.ResolveCustomItem(identity.PackName, identity.ItemName);
-        if (item == null) { onDone?.Invoke(null); return; }
+        if(!PropAddressResolver.TryDescribeCustomItem(identity.CustomItemId, out var item))
+        {
+            onDone?.Invoke(null); return;
+        }
 
         NetworkPrefab.SpawnNetworkPrefab(
-            item.gameObject,
+            item.prefab,
             behaviour => onDone?.Invoke(behaviour == null ? null : behaviour.gameObject),
             position:        pos,
             rotation:        rot,

@@ -1008,7 +1008,7 @@ public class PropSpawnerRenderer : UIRenderer
 
         Spacing();
         if (Button("Spawn##wl-ci-spawn", new Vector2(-1, 0)))
-            SendSpawnCustomItem(pi, ii);
+            if(item.Id != null) SendSpawnCustomItem(item.Id);
     }
 
 
@@ -1444,9 +1444,9 @@ public class PropSpawnerRenderer : UIRenderer
         WobblyLifeOverlayPlugin.Context.SendToMod(JsonConvert.SerializeObject(spawn.Serialize()));
     }
 
-    private void SendSpawnCustomItem(int packIdx, int itemIdx)
+    private void SendSpawnCustomItem(string customItemId)
     {
-        var msg = new SpawnCustomItemMessage { PackIndex = packIdx, ItemIndex = itemIdx };
+        var msg = new SpawnCustomItemMessage { CustomItemId = customItemId };
         WobblyLifeOverlayPlugin.Context.SendToMod(JsonConvert.SerializeObject(msg.Serialize()));
     }
 

@@ -23,6 +23,8 @@ using lstwoMODS_WobblyLife.PropSpawner;
 using lstwoMODS_WobblyLife.UI.TabMenus;
 using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;
+using CustomItems;
+using MonoMod.Utils;
 
 namespace lstwoMODS_WobblyLife;
 
@@ -50,8 +52,8 @@ public class Plugin : BaseUnityPlugin
     public static ModsWindow ExtraModsWindow { get; private set; }
     public static PropSpawnerWindow PropSpawnerWindow { get; private set; }
 
-    public static List<CustomItemPack> CustomItemPacks { get; private set; } = new();
-
+    public static Dictionary<string, CustomItemPack> CustomItemPacks { get; private set; } = new();
+    public static Dictionary<string, CustomItem> CustomItems { get; private set; } = new();
     internal static readonly Ref<bool> ScanWindowVisible  = new();
     internal static readonly Ref<float> ScanProgressValue  = new();
     internal static readonly Ref<string> ScanProgressText   = new("");
@@ -255,7 +257,9 @@ public class Plugin : BaseUnityPlugin
         {
             try
             {
-                CustomItemPacks.Add(new(itemDirectory));
+                var customItemPack = new CustomItemPack(itemDirectory);
+                CustomItemPacks.Add(customItemPack.packName, customItemPack);
+                CustomItems.AddRange(customItemPack.items);
             }
             catch (Exception ex)
             {
@@ -268,18 +272,19 @@ public class Plugin : BaseUnityPlugin
     {
         if (UIManager.IpcChannel == null) return;
 
-        var packs = CustomItemPacks.Select(p => new CustomItemPackData
+        var packs = CustomItemPacks.Values.Select(p => new CustomItemPackData
         {
-            PackName   = p.packName,
+            PackName = p.packName,
             PackAuthor = p.packAuthor,
-            Items      = p.items.Select(i => new CustomItemData
+            Items = p.items.Values.Select(i => new CustomItemData
             {
-                Name        = i.itemName,
+                Id = p.id + "." + i.itemName,
+                Name = i.itemName,
                 Description = i.itemDescription
             }).ToList()
         }).ToList();
 
-        UIManager.IpcChannel.SendMessage(new CustomItemsReadyMessage { Packs = packs }.Serialize());
+        UIManager.IpcChannel.SendMessage(new CustomItemsReadyMessage { Packs = packs.ToList() }.Serialize());
     }
 
     public static void InitChildClasses<T>()

@@ -86,22 +86,20 @@ public static class PropAddressResolver
     }
 
     /// <summary>Resolves a custom item by pack and item name. Null when the pack isn't installed.</summary>
+    [Obsolete("Handled in try describe")]
     public static CustomItem ResolveCustomItem(string packName, string itemName)
     {
         if (string.IsNullOrEmpty(packName) || string.IsNullOrEmpty(itemName)) return null;
 
-        var pack = Plugin.CustomItemPacks.FirstOrDefault(
-            p => string.Equals(p.packName, packName, StringComparison.OrdinalIgnoreCase));
+        var pack = Plugin.CustomItemPacks[packName];
 
-        return pack?.items.FirstOrDefault(
-            i => string.Equals(i.itemName, itemName, StringComparison.OrdinalIgnoreCase));
+        return pack?.items[itemName];
     }
 
     /// <summary>Why a custom item couldn't be resolved, for the restore error report.</summary>
     public static string DescribeCustomItemFailure(string packName, string itemName)
     {
-        var pack = Plugin.CustomItemPacks.FirstOrDefault(
-            p => string.Equals(p.packName, packName, StringComparison.OrdinalIgnoreCase));
+        var pack = Plugin.CustomItemPacks[packName];
 
         return pack == null
             ? $"custom item pack \"{packName}\" is not installed"
@@ -109,17 +107,8 @@ public static class PropAddressResolver
     }
 
     /// <summary>Looks up the pack/item names for a live custom-item selection, for persistence.</summary>
-    public static bool TryDescribeCustomItem(int packIndex, int itemIndex, out string packName, out string itemName)
+    public static bool TryDescribeCustomItem(string customItemId, out CustomItem item)
     {
-        packName = null;
-        itemName = null;
-
-        if (packIndex < 0 || packIndex >= Plugin.CustomItemPacks.Count) return false;
-        var pack = Plugin.CustomItemPacks[packIndex];
-        if (itemIndex < 0 || itemIndex >= pack.items.Count) return false;
-
-        packName = pack.packName;
-        itemName = pack.items[itemIndex].itemName;
-        return true;
+        return Plugin.CustomItems.TryGetValue(customItemId, out item) && item != null && item.prefab != null;
     }
 }

@@ -36,9 +36,7 @@ public class PropIdentity
     /// wire: those come from Directory.GetDirectories / AssetBundle load order and are not stable
     /// across installs.
     /// </summary>
-    public string PackName;
-
-    public string ItemName;
+    public string CustomItemId;
 
     /// <summary>How it was spawned. Restore honours this rather than re-deriving it.</summary>
     public bool Networked;
@@ -47,7 +45,7 @@ public class PropIdentity
 
     /// <summary>Short label for logs and error reporting.</summary>
     public string Describe()
-        => IsCustomItem ? $"{PackName}/{ItemName}" : (Address ?? Guid ?? AssetName ?? "<unknown>");
+        => IsCustomItem ? $"{CustomItemId}" : (Address ?? Guid ?? AssetName ?? "<unknown>");
 
     public PropIdentity Clone() => (PropIdentity)MemberwiseClone();
 }
