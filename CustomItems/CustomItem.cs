@@ -20,7 +20,7 @@ namespace CustomItems
         [Tooltip("The name displayed on the custom items page")]
         public Vector3 customSpawnPos = Vector3.zero;
 
-        [Header("Prefab (MUST HAVE HAWKNETWORKBEHAVIOUR COMPONENT ON ROOT")]
+        [Header("Prefab (MUST HAVE HAWKNETWORKBEHAVIOUR COMPONENT ON ROOT)")]
         public GameObject prefab;
     }
 }
