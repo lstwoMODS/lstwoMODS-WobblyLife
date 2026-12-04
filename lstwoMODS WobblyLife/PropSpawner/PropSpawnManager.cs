@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HawkNetworking;
 using lstwoMODS.WobblyLife.SharedObjects;
+using SimpleCustomItems;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;
@@ -290,16 +291,7 @@ public static class PropSpawnManager
         {
             onDone?.Invoke(null); return;
         }
-
-        NetworkPrefab.SpawnNetworkPrefab(
-            item.prefab,
-            behaviour => onDone?.Invoke(behaviour == null ? null : behaviour.gameObject),
-            position:        pos,
-            rotation:        rot,
-            owner:           null,
-            bUseChunkSystem: true,
-            bSendTransform:  true,
-            bCheckChunk:     true);
+        if(identity.IsCustomItem) CustomItemManager.SpawnCustomItem(identity.CustomItemId, pos, rot, onDone);
     }
 
     /// <summary>Takes ownership of a freshly spawned object. Returns its SpawnId.</summary>

@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using CustomItems;
-using lstwoMODS_WobblyLife.CustomItems;
+using SimpleCustomItems;
 
 namespace lstwoMODS_WobblyLife.PropSpawner;
 
@@ -87,28 +85,26 @@ public static class PropAddressResolver
 
     /// <summary>Resolves a custom item by pack and item name. Null when the pack isn't installed.</summary>
     [Obsolete("Handled in try describe")]
-    public static CustomItem ResolveCustomItem(string packName, string itemName)
+    public static CustomItemRef? ResolveCustomItem(string packName, string itemName)
     {
-        if (string.IsNullOrEmpty(packName) || string.IsNullOrEmpty(itemName)) return null;
-
-        var pack = Plugin.CustomItemPacks[packName];
-
-        return pack?.items[itemName];
+        throw new NotImplementedException("Use TryDescribeCustomItem instead, which is safer and handles missing packs gracefully.");
     }
 
     /// <summary>Why a custom item couldn't be resolved, for the restore error report.</summary>
-    public static string DescribeCustomItemFailure(string packName, string itemName)
+    public static string DescribeCustomItemFailure(string customItemId)
     {
-        var pack = Plugin.CustomItemPacks[packName];
-
+        CustomItemRef item = CustomItemManager.customItems.TryGetValue(customItemId, out var itemRef) ? itemRef : default;
+        var itemName = item.itemName ?? "unknown item";
+        var pack = CustomItemManager.customItemPacks[customItemId.Replace("."+itemName, string.Empty)];
+        var packName = pack?.packName ?? "unknown pack";
         return pack == null
             ? $"custom item pack \"{packName}\" is not installed"
             : $"custom item \"{itemName}\" not found in pack \"{packName}\"";
     }
 
     /// <summary>Looks up the pack/item names for a live custom-item selection, for persistence.</summary>
-    public static bool TryDescribeCustomItem(string customItemId, out CustomItem item)
+    public static bool TryDescribeCustomItem(string customItemId, out CustomItemRef item)
     {
-        return Plugin.CustomItems.TryGetValue(customItemId, out item) && item != null && item.prefab != null;
+        return CustomItemManager.customItems.TryGetValue(customItemId, out item) && item.prefab != null;
     }
 }

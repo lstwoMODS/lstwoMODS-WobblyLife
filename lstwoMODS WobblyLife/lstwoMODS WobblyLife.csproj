@@ -21,7 +21,7 @@
 
     <ItemGroup>
 
-        <PackageReference Include="WobblyLife.GameLibs" Version="1.1.0" >
+        <PackageReference Include="WobblyLife.GameLibs" Version="1.1.0">
             <ExcludeAssets>runtime</ExcludeAssets>
         </PackageReference>
 
@@ -45,6 +45,9 @@
         <!-- Managed Opus for the voice chat mod. BSD-3-Clause, see THIRD-PARTY-NOTICES.md. -->
         <Reference Include="Concentus">
             <HintPath>lib\Concentus.dll</HintPath>
+        </Reference>
+        <Reference Include="SimpleCustomItems">
+          <HintPath>lib\SimpleCustomItems.dll</HintPath>
         </Reference>
 
         <Reference Include="System.Runtime.CompilerServices.Unsafe">

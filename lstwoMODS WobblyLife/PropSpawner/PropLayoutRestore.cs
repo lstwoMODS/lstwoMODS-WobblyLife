@@ -253,6 +253,6 @@ public static class PropLayoutRestore
 
     private static string DescribeFailure(PropPlacement placement)
         => placement.Source.IsCustomItem
-            ? PropAddressResolver.DescribeCustomItemFailure(placement.Source.PackName, placement.Source.ItemName)
+            ? PropAddressResolver.DescribeCustomItemFailure(placement.Source.CustomItemId)
             : "address did not resolve";
 }

@@ -25,6 +25,7 @@ using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;
 using CustomItems;
 using MonoMod.Utils;
+using SimpleCustomItems;
 
 namespace lstwoMODS_WobblyLife;
 
@@ -52,8 +53,6 @@ public class Plugin : BaseUnityPlugin
     public static ModsWindow ExtraModsWindow { get; private set; }
     public static PropSpawnerWindow PropSpawnerWindow { get; private set; }
 
-    public static Dictionary<string, CustomItemPack> CustomItemPacks { get; private set; } = new();
-    public static Dictionary<string, CustomItem> CustomItems { get; private set; } = new();
     internal static readonly Ref<bool> ScanWindowVisible  = new();
     internal static readonly Ref<float> ScanProgressValue  = new();
     internal static readonly Ref<string> ScanProgressText   = new("");
@@ -245,6 +244,7 @@ public class Plugin : BaseUnityPlugin
 
     private static IEnumerator InitCustomItems()
     {
+        SimpleCustomItems.Plugin.disableSimpleCustomItemsGUI = true;
         var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lstwoMODS", "CustomItems");
 
         if (!Directory.Exists(path))
@@ -253,26 +253,14 @@ public class Plugin : BaseUnityPlugin
             yield break;
         }
 
-        foreach (var itemDirectory in Directory.GetDirectories(path))
-        {
-            try
-            {
-                var customItemPack = new CustomItemPack(itemDirectory);
-                CustomItemPacks.Add(customItemPack.packName, customItemPack);
-                CustomItems.AddRange(customItemPack.items);
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError($"Error loading Custom Item Pack at \"{itemDirectory}\": {ex}");
-            }
-        }
+        SimpleCustomItems.CustomItemManager.LoadPacksInDirectory(path);
     }
 
     private static void SendCustomItemsReady()
     {
         if (UIManager.IpcChannel == null) return;
 
-        var packs = CustomItemPacks.Values.Select(p => new CustomItemPackData
+        var packs = CustomItemManager.customItemPacks.Values.Select(p => new lstwoMODS.WobblyLife.SharedObjects.CustomItemPackData
         {
             PackName = p.packName,
             PackAuthor = p.packAuthor,
