@@ -93,13 +93,7 @@ public static class PropAddressResolver
     /// <summary>Why a custom item couldn't be resolved, for the restore error report.</summary>
     public static string DescribeCustomItemFailure(string customItemId)
     {
-        CustomItemRef item = CustomItemManager.customItems.TryGetValue(customItemId, out var itemRef) ? itemRef : default;
-        var itemName = item.itemName ?? "unknown item";
-        var pack = CustomItemManager.customItemPacks[customItemId.Replace("."+itemName, string.Empty)];
-        var packName = pack?.packName ?? "unknown pack";
-        return pack == null
-            ? $"custom item pack \"{packName}\" is not installed"
-            : $"custom item \"{itemName}\" not found in pack \"{packName}\"";
+        return CustomItemManager.customItems.ContainsKey(customItemId) ? $"{customItemId} is not installed or loaded properlly, maybe missing prefab or scripts." : $"No pack with ID: {customItemId} is loaded in the game";
     }
 
     /// <summary>Looks up the pack/item names for a live custom-item selection, for persistence.</summary>
