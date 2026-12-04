@@ -223,8 +223,8 @@ public static class PropLayoutRestore
         var failed = props.Count - spawned;
         PropSpawnerIpc.SendStatus(group.Id, spawned, failed, errors.ToArray(),
             failed == 0
-                ? $"Spawned {spawned} prop(s) from \"{group.Name}\"."
-                : $"Spawned {spawned} of {props.Count} prop(s) from \"{group.Name}\".");
+                ? $"Spawned {spawned} props from \"{group.Name}\"."
+                : $"Spawned {spawned} of {props.Count} props from \"{group.Name}\".");
 
         PropGroupManager.NotifyChanged();
     }
